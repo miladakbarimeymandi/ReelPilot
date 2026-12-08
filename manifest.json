@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "ReelPilot: Video Seek & Speed Controls",
+  "short_name": "ReelPilot",
+  "version": "1.2.0",
+  "description": "Adds a seek timeline, playback speed, play/pause and ±5s skip buttons to videos and Reels on instagram.com.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+.igvc-wrap {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  direction: ltr;
+  font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* thin always-visible progress line */
+.igvc-mini {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.25);
+  transition: opacity 0.15s;
+}
+.igvc-mini i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #fff;
+}
+.igvc-wrap.igvc-show .igvc-mini { opacity: 0; }
+
+/* floating control panel (visible while the mouse is over the video) */
+.igvc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 76px 12px 12px;   /* keeps Instagram's own mute button (bottom-right) free */
+  padding: 10px 12px 10px;
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+.igvc-wrap.igvc-show .igvc-panel {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* timeline row */
+.igvc-seekrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.igvc-t {
+  min-width: 34px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.igvc-seekwrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.igvc-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;           /* tall hit area, easy to grab */
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.igvc-seek::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, #fff var(--p, 0%), rgba(255, 255, 255, 0.28) var(--p, 0%));
+}
+.igvc-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s;
+}
+.igvc-seek:hover::-webkit-slider-thumb { transform: scale(1.25); }
+
+.igvc-tip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.igvc-tip.igvc-on { opacity: 1; }
+
+/* buttons row: [empty] [skip back  play  skip forward] [speed] */
+.igvc-btnrow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.igvc-center {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.igvc-side { display: flex; align-items: center; }
+.igvc-right { justify-content: flex-end; }
+
+.igvc-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: 600 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, transform 0.08s;
+}
+.igvc-btn:hover { background: rgba(255, 255, 255, 0.32); }
+.igvc-btn:active { transform: scale(0.94); }
+
+.igvc-skip {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.igvc-round {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+}
+.igvc-round:hover { background: rgba(255, 255, 255, 0.85); }
+
+/* speed: one small button + popup menu */
+.igvc-speedwrap { position: relative; }
+.igvc-speedbtn {
+  min-width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  padding: 0 12px;
+}
+.igvc-speedbtn.igvc-changed {
+  background: #fff;
+  color: #000;
+}
+.igvc-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(18, 18, 18, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+}
+.igvc-menu.igvc-open { display: flex; }
+.igvc-opt {
+  min-width: 68px;
+  height: 30px;
+  background: transparent;
+}
+.igvc-opt:hover { background: rgba(255, 255, 255, 0.2); }
+.igvc-opt.igvc-active {
+  background: #fff;
+  color: #000;
+}
+
+.igvc-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.igvc-toast.igvc-on { opacity: 1; }

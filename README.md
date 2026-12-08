@@ -29,6 +29,10 @@ While the mouse is over a video:
 
 ## Install
 
+**From the Chrome Web Store (easiest)**
+
+[Add ReelPilot to Chrome](https://chromewebstore.google.com/detail/mhdookfjjbolgndijlichfggbjhnkbca)
+
 **From source**
 
 1. Download this repository (Code → Download ZIP) and unzip it.
@@ -36,8 +40,6 @@ While the mouse is over a video:
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and select the project folder.
 5. Refresh instagram.com.
-
-ReelPilot has also been submitted to the Chrome Web Store.
 
 ## Privacy
 

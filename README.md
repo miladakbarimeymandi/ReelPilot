@@ -6,6 +6,16 @@ Seek timeline, playback speed and skip controls for videos and Reels on instagra
 
 Instagram on the web gives you play and mute, and not much else. ReelPilot adds the controls you expect from a video player, right on top of every video.
 
+![ReelPilot adds a timeline, speed and skip controls to Instagram videos](screenshots/01-overview.png)
+
+| Jump to any moment | Your speed, remembered |
+| --- | --- |
+| ![Seek timeline](screenshots/02-seek.png) | ![Playback speed menu](screenshots/03-speed.png) |
+
+| Keyboard shortcuts | Private by design |
+| --- | --- |
+| ![Keyboard shortcuts](screenshots/04-keyboard.png) | ![Privacy](screenshots/05-privacy.png) |
+
 ## Features
 
 - **Seek timeline** with current time and duration: click or drag to jump anywhere
@@ -57,6 +67,7 @@ manifest.json   Manifest V3 definition
 content.js      Finds videos and builds the controls
 content.css     Styles for the control bar
 icons/          Extension icons
+screenshots/    Images used in this README
 ```
 
 ## Contributing
